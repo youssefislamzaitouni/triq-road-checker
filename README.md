@@ -3,6 +3,13 @@
 Triq is a web application that checks your road before you leave home.
 Enter your trip, and it shows the potholes, accidents, roadworks, floods and obstacles reported on the way, and suggests the best route.
 
+## Live Demo
+
+🚀 **Try the application here:**
+[Open Triq](https://youssefislamzaitouni.github.io/Triq/)
+
+The live demo runs only in your browser, so your reports stay on your device. Accounts, shared reports and pothole detection in photos are in the full Java version.
+
 ## Demo
 
 A quick preview of Triq in action, on a real trip from Casablanca to Rabat. The reports marked "Example" are invented for the demo.
@@ -38,6 +45,7 @@ src/main/resources/  → web page (map)
 src/test/            → tests
 training/            → notebook to train the YOLO model
 images/              → screenshots
+docs/                → live demo for GitHub Pages
 run.bat              → starts Triq on Windows
 Dockerfile           → runs Triq as a public server
 ```
