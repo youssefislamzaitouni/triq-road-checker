@@ -1,0 +1,11 @@
+# Lets Render set everything up from this repository: New > Blueprint
+services:
+  - type: web
+    name: triq
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        sync: false   # Render asks for it, it must never be in the code

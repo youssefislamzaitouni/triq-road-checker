@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triq - check your road before you leave</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="map"></div>
+
+<main id="panel">
+  <header>
+    <img src="icon.svg" alt="" width="34" height="34">
+    <div><h1>Triq</h1><p>Check your road before you leave</p></div>
+    <button type="button" id="account">Sign in</button>
+  </header>
+
+  <form id="trip" autocomplete="off">
+    <div class="field">
+      <label for="from">From</label>
+      <input id="from" placeholder="Address or place">
+      <button type="button" id="locate" class="link">My location</button>
+      <ul class="results" id="from-results"></ul>
+    </div>
+    <div class="field">
+      <label for="to">To</label>
+      <input id="to" placeholder="Address or place">
+      <ul class="results" id="to-results"></ul>
+    </div>
+    <button class="primary" id="go">Check my road</button>
+    <p class="hint" id="hint">You can also click the map to choose the start and the end.</p>
+  </form>
+
+  <section id="saved" hidden><h2>My trips</h2><ul id="trips"></ul></section>
+  <p id="message" role="status" hidden></p>
+
+  <section id="result" hidden>
+    <h2 id="verdict"></h2>
+    <p id="verdict-detail"></p>
+    <div id="options"></div>
+    <ol id="hazards"></ol>
+    <div class="row">
+      <button type="button" id="save">Save this trip</button>
+      <button type="button" id="sample">Show an example</button>
+    </div>
+  </section>
+</main>
+
+<button id="report" class="primary">Report a problem</button>
+
+<dialog id="report-dialog" aria-labelledby="report-title">
+  <form id="report-form">
+    <h2 id="report-title">What did you see?</h2>
+    <div class="types" id="types" role="radiogroup" aria-label="Type of problem"></div>
+    <fieldset><legend>How bad is it?</legend>
+      <div class="levels">
+        <label><input type="radio" name="level" value="1"><span>Light</span></label>
+        <label><input type="radio" name="level" value="2" checked><span>Medium</span></label>
+        <label><input type="radio" name="level" value="3"><span>Serious</span></label>
+      </div>
+    </fieldset>
+    <label class="block">Photo (optional)<input type="file" id="photo" accept="image/jpeg,image/png"></label>
+    <p id="photo-result" role="status" hidden></p>
+    <label class="block">Note (optional)<input id="note" maxlength="200" placeholder="For example: right lane"></label>
+    <p id="report-error" role="alert" hidden></p>
+    <div class="row">
+      <button type="button" id="report-cancel">Cancel</button>
+      <button class="primary" id="report-send">Send report</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="account-dialog" aria-labelledby="account-title">
+  <form id="account-form">
+    <h2 id="account-title">Sign in</h2>
+    <p class="hint" id="account-hint"></p>
+    <label class="block">Name<input id="account-name" class="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required></label>
+    <label class="block">Password<input id="account-password" class="text" type="password" maxlength="200" required></label>
+    <p id="account-error" role="alert" hidden></p>
+    <div class="row">
+      <button type="button" id="account-cancel">Cancel</button>
+      <button class="primary" id="account-send">Sign in</button>
+    </div>
+    <button type="button" class="plain" id="account-switch"></button>
+  </form>
+</dialog>
+
+<dialog id="me-dialog" aria-labelledby="me-title">
+  <h2 id="me-title"></h2>
+  <p class="hint">Your reports are on the map without your name.</p>
+  <p id="me-error" role="alert" hidden></p>
+  <div class="row">
+    <button type="button" id="me-close">Close</button>
+    <button type="button" id="logout">Sign out</button>
+  </div>
+  <button type="button" class="plain" id="delete-account">Delete my account</button>
+</dialog>
+
+<div id="placing" hidden><span>Click the exact spot on the road</span><button type="button" id="placing-cancel">Cancel</button></div>
+
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
