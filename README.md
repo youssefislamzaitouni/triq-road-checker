@@ -1,13 +1,60 @@
-# Triq: check your road before you leave (Java)
+# Triq
 
-Enter your trip before leaving home. Triq shows the potholes, accidents, roadworks, floods and obstacles
-reported on the way, and suggests the best route. 4IIR project, EMSI Morocco.
+Triq is a web application that checks your road before you leave home.
+Enter your trip, and it shows the potholes, accidents, roadworks, floods and obstacles reported on the way, and suggests the best route.
 
-- Compares up to 3 routes, with an estimated delay for the problems on each one.
-- Lists the problems in driving order ("Accident, after 5.8 km, 14 min ago").
-- Anyone with an account can report a problem on the map. For a pothole photo, OpenCV or YOLO rates how bad it is.
-- "Still there" and "Gone" votes, one per person, keep the map up to date. Accidents disappear after 3 hours without a new confirmation.
-- Saved trips can be checked again with one click.
+## Demo
+
+A quick preview of Triq in action, on a real trip from Casablanca to Rabat. The reports marked "Example" are invented for the demo.
+
+![Triq Demo](demo.gif)
+
+## Features
+
+* Route comparison, with an estimated delay for the problems on each road
+* Problems listed in driving order ("Accident, after 5.8 km, 14 min ago")
+* User accounts (sign up / sign in)
+* Problem reports on the map, with an optional photo
+* Pothole detection in photos with OpenCV, or a YOLO model once one is trained
+* "Still there" and "Gone" votes, one per person, to keep the map up to date
+* Saved trips, checked again with one click
+* Desktop pothole detector for photos, videos and the webcam
+
+## Technologies Used
+
+* Java 21
+* OpenCV
+* PostgreSQL / H2
+* HTML / CSS / JavaScript
+* Leaflet, OpenStreetMap and OSRM
+* Maven, JUnit
+* Docker
+
+## Project Structure
+
+```
+src/main/java/       → server, accounts, database, pothole detector
+src/main/resources/  → web page (map)
+src/test/            → tests
+training/            → notebook to train the YOLO model
+images/              → screenshots
+run.bat              → starts Triq on Windows
+Dockerfile           → runs Triq as a public server
+```
+
+## Screenshots
+
+### Compare the routes
+![Routes](images/route.png)
+
+### Problems on the way
+![Problems](images/problems.png)
+
+### Details of a problem
+![Details](images/details.png)
+
+### Create an account
+![Account](images/account.png)
 
 ## How the map works
 
@@ -109,3 +156,13 @@ image -> crop road region -> grayscale -> CLAHE -> Gaussian blur
 - [x] Accounts, a database (H2 or PostgreSQL) and everything needed for a public server
 - [ ] Put it online (steps above)
 - [ ] Alerts before a saved trip, and a phone version
+
+## Author
+
+- Youssef Islam Zaitouni
+
+4IIR student project, EMSI Morocco.
+
+## License
+
+This project is for educational purposes.
