@@ -6,7 +6,7 @@ Enter your trip, and it shows the potholes, accidents, roadworks, floods and obs
 ## Live Demo
 
 🚀 **Try the application here:**
-[Open Triq](https://youssefislamzaitouni.github.io/Triq/)
+[Open Triq](https://youssefislamzaitouni.github.io/triq-road-checker/)
 
 The live demo runs only in your browser, so your reports stay on your device. Accounts, shared reports and pothole detection in photos are in the full Java version.
 
