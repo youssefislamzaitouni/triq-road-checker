@@ -200,6 +200,7 @@ function choose(i) { selected = i; draw(false); }
 function showResult() {
   const r = routes[selected], top = best(), serious = r.hits.filter(h => h.hazard.type === "ACCIDENT" || h.hazard.level === 3);
   $("result").hidden = false;
+  $("welcome").hidden = true;
   $("verdict").textContent = !r.hits.length ? "No reported problems" : serious.length ? "Be careful on this road" : r.hits.length === 1 ? "1 thing to know" : r.hits.length + " things to know";
   $("verdict").style.color = !r.hits.length ? "var(--ok)" : serious.length ? "var(--accident)" : "var(--accent)";
   $("verdict-detail").textContent = r.hits.length ? "On this road: " + summary(r.hits) + "." : "Nobody has reported anything on this road.";
@@ -234,6 +235,22 @@ $("sample").onclick = async () => {
     selected = best();
     draw(false);
   } catch (e) { say(e.message); }
+};
+
+// ---------------------------------------------------------------- first screen
+
+const LEGEND = {POTHOLE: "Stays 120 days", ACCIDENT: "Stays 3 hours", ROADWORK: "Stays 14 days", FLOOD: "Stays 12 hours", OBSTACLE: "Stays 6 hours"};
+$("legend").append(...Object.keys(TYPES).map(t => {
+  const li = el("li"), text = el("div");
+  text.append(el("b", "", TYPES[t].name), el("small", "", LEGEND[t] + ", longer if confirmed"));
+  li.append(pin(t), text);
+  return li;
+}));
+$("try").onclick = async () => {
+  setPlace("from", {lat: 33.5906, lon: -7.5911, name: "Casa-Voyageurs, Casablanca"});
+  setPlace("to", {lat: 33.5948, lon: -7.6705, name: "Ain Diab, Casablanca"});
+  await check();
+  if (routes.length && !hazards.some(h => h.sample)) $("sample").click();
 };
 
 // ---------------------------------------------------------------- reports on the map

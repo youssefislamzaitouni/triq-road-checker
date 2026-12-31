@@ -58,5 +58,11 @@ input[type=file]::file-selector-button{font:inherit;font-weight:600;color:inheri
 #photo-result{padding:10px 12px;border-radius:8px;background:var(--raised);font-size:14px}#report-error,#account-error,#me-error{color:#ff8a82}
 .leaflet-container{font:inherit}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--text)}.leaflet-popup-content{margin:14px 16px;min-width:200px}.leaflet-popup-content p{margin:4px 0}
 .leaflet-container a.leaflet-popup-close-button{color:var(--muted)}.leaflet-popup .row{margin-top:10px}.leaflet-popup img{width:100%;border-radius:8px;margin-top:8px}
+/* first screen */
+#welcome{display:flex;flex-direction:column;gap:12px;padding-top:4px}#welcome h2{margin-top:10px}
+#try{display:grid;gap:2px;text-align:left;padding:14px 16px;border:1px solid var(--hover)}#try b{color:var(--accent);font-size:16px}#try span{color:var(--muted);font-weight:400;font-size:13px}
+#legend{display:flex;flex-direction:column;gap:10px}#legend li{display:flex;gap:12px;align-items:center}#legend b{display:block;font-weight:600}#legend small{color:var(--muted);font-size:13px}
+#panel header{padding-bottom:18px;background:linear-gradient(90deg,var(--accent) 55%,transparent 0) 0 100%/28px 3px repeat-x}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}}.marker .pin{animation:drop .35s ease-out}
 @media(max-width:760px){#map{inset:0 0 52% 0}#panel{inset:48% 0 0 0;width:auto;padding:16px}#report{right:12px;bottom:calc(52% + 56px)}#placing{left:50%;top:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

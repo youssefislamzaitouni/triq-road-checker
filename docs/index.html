@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Triq - check your road before you leave</title>
+<meta name="description" content="See potholes, accidents, roadworks and floods on your route before you drive.">
+<meta name="theme-color" content="#1f2226">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="app.css">
@@ -34,6 +36,12 @@
     <button class="primary" id="go">Check my road</button>
     <p class="hint" id="hint">You can also click the map to choose the start and the end.</p>
   </form>
+
+  <section id="welcome">
+    <button type="button" id="try"><b>See an example trip</b><span>Casa-Voyageurs to Ain Diab, with made-up reports</span></button>
+    <h2>What drivers report</h2>
+    <ul id="legend"></ul>
+  </section>
 
   <section id="saved" hidden><h2>My trips</h2><ul id="trips"></ul></section>
   <p id="message" role="status" hidden></p>
